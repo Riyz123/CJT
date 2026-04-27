@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CJT Servicios Marítimos SRL</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">CJT Servicios Marítimos SRL</div>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#ecological">Ecológicos</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-slogan">
+      Especialistas en limpieza marítima, servicios industriales y mantenimiento
+      de contenedores para operaciones portuarias y logísticas.
+    </p>
+
+    <a href="#contact" class="btn">Contáctanos</a>
+  </div>
+</section>
+
+<section id="services">
+
+  <h2 class="section-title">Servicios</h2>
+
+  <div class="services-tabs">
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="ofrecemos">Ofrecemos</button>
+      <button class="tab-btn" data-tab="objetivos">Objetivos</button>
+      <button class="tab-btn" data-tab="procesos">Procesos</button>
+    </div>
+
+    <div class="tab-panels">
+      <div class="tab-panel active" data-tab="ofrecemos">
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/blog-2.jpg" alt="Mantenimiento Especializado" class="previewable">
+            </div>
+            <h3>Mantenimiento Especializado</h3>
+            <p>
+              Nuestro personal capacitado se especializa en el cuidado y mantenimiento
+              de yates, embarcaciones y contenedores.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/blog-3.jpg" alt="Limpieza" class="previewable">
+            </div>
+            <h3>Limpieza</h3>
+            <p>
+              Servicios de limpieza y mantenimiento ajustado a las necesidades de cada
+              cliente.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/blog-4.jpg" alt="Protección" class="previewable">
+            </div>
+            <h3>Protección</h3>
+            <p>
+              Protección exterior e interior durante operaciones o mantenimiento a bordo,
+              con especial atención al reciclaje de materiales.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/blog-1.jpg" alt="Productos" class="previewable">
+            </div>
+            <h3>Productos</h3>
+            <p>
+              Ofrecemos una amplia gama de productos de limpieza que cumplen con los
+              acuerdos Marpol para la prevención de la contaminación en mares y océanos.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tab-panel" data-tab="objetivos">
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj1.jpg" alt="Limpieza de alta calidad" class="previewable">
+            </div>
+            <h3>Ofrecer servicio de limpieza de alta calidad</h3>
+            <p>Proporcionar servicio de limpieza eficiente y efectivo para yates y contenedores.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj2.jpg" alt="Atención al cliente" class="previewable">
+            </div>
+            <h3>Satisfacer las necesidades de los clientes</h3>
+            <p>Atender las necesidades específicas de cada cliente, ya sea en términos de limpieza o mantenimiento.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj3.jpg" alt="Confianza y profesionalismo" class="previewable">
+            </div>
+            <h3>Establecer una reputación de confianza y profesionalismo</h3>
+            <p>Construir una reputación sólida en el mercado, basada en la calidad del servicio y el cumplimiento de normas y regulaciones.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj4.jpg" alt="Cuidado ambiental" class="previewable">
+            </div>
+            <h3>Reducir la contaminación marítima</h3>
+            <p>Minimizar el impacto ambiental de la limpieza de yates y contenedores, utilizando productos y técnicas ecológicas.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj5.jpg" alt="Eficiencia y productividad" class="previewable">
+            </div>
+            <h3>Incrementar la eficiencia y productividad</h3>
+            <p>Implementar procesos y tecnologías que permitan reducir tiempos y costos, mejorando la eficiencia y productividad.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/obj6.jpg" alt="Personalización" class="previewable">
+            </div>
+            <h3>Adaptarnos a tus necesidades</h3>
+            <p>Para ello es importante que nos compartas algunos detalles que nos ayudarán a personalizar el servicio.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tab-panel" data-tab="procesos">
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro1.jpg" alt="Limpieza y mantenimiento de teca" class="previewable">
+            </div>
+            <h3>Limpieza y mantenimiento de teca</h3>
+            <p>
+              A petición del cliente, ya sea de forma puntual o periódica, CJT Servicios Marítimos
+              realiza la limpieza parcial o total de la embarcación.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro2.jpg" alt="Limpieza fibra de vidrio" class="previewable">
+            </div>
+            <h3>Limpieza y mantenimiento de la fibra de vidrio del casco</h3>
+            <p>
+              Con el tiempo el Gelcoat amarillea y pierde su color. Con el blanqueador de cascos
+              recuperamos su blancura y aspecto inicial.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro3.jpg" alt="Desoxidación y protección" class="previewable">
+            </div>
+            <h3>Desoxidación y protección de metales</h3>
+            <p>
+              Protegemos los metales de su embarcación con tratamientos que previenen la corrosión.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro4.jpg" alt="Lavado de cortinas y ropa de cama" class="previewable">
+            </div>
+            <h3>Lavado de cortinas y ropa de cama de los yates</h3>
+            <p>
+              Es importante la limpieza periódica para preservar su higiene y durabilidad.
+              Disponemos de un lavado protegiendo siempre la tela.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro5.jpg" alt="Desinfección de contenedores" class="previewable">
+            </div>
+            <h3>Desinfección de contenedores</h3>
+            <p>
+              Determinamos los procedimientos necesarios para una correcta ejecución de la
+              limpieza de los contenedores, contando con personal capacitado.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro6.jpg" alt="Limpieza de contenedores" class="previewable">
+            </div>
+            <h3>Limpieza de contenedores</h3>
+            <p>
+              Efectuamos la limpieza y desinfección de cada contenedor con herramientas e insumos
+              incluidos el mismo día de ejecución.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro7.jpg" alt="Tratamientos de teca" class="previewable">
+            </div>
+            <h3>Tratamientos de teca</h3>
+            <p>
+              La teca es una madera noble que requiere cuidados adecuados. Nos especializamos
+              en su limpieza con los mejores productos para su conservación.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-img">
+              <img src="img/pro8.jpg" alt="Limpieza y descalcificación de cristales" class="previewable">
+            </div>
+            <h3>Limpieza y descalcificación de cristales</h3>
+            <p>
+              La cal y la sal se adhieren a las superficies. Realizamos una profunda limpieza
+              de cristales y metacrilatos para su descalcificación.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+
+  <h2 class="section-title">Sobre Nosotros</h2>
+
+  <div class="about-content">
+
+    <div class="about-text">
+
+      <h3>Nuestra Empresa</h3>
+
+      <p>
+        CJT Servicios Marítimos SRL se especializa en brindar soluciones
+        integrales de limpieza marítima, industrial y de contenedores,
+        orientadas a mantener entornos seguros, higiénicos y operativos.
+      </p>
+
+      <p>
+        Nuestro equipo aplica protocolos técnicos, productos certificados y
+        normas de higiene industrial y seguridad marítima, garantizando
+        resultados confiables para empresas del sector logístico, pesquero
+        e industrial.
+      </p>
+
+      <h3>Misión</h3>
+
+      <p>
+        Brindar servicios de limpieza marítima e industrial con altos
+        estándares de calidad, seguridad y eficiencia, contribuyendo al
+        correcto funcionamiento de las operaciones de nuestros clientes.
+      </p>
+
+      <h3>Visión</h3>
+
+      <p>
+        Ser una empresa reconocida en el sector marítimo e industrial por
+        nuestra responsabilidad, profesionalismo y compromiso con la
+        excelencia en cada servicio.
+      </p>
+
+    </div>
+
+    <div class="about-image">
+      <img src="img/about-section.jpg" alt="Imagen de la Empresa" class="about-image-img">
+    </div>
+
+  </div>
+
+</section>
+
+<section id="ecological">
+
+  <h2 class="section-title">Somos Ecológicos</h2>
+
+  <div class="ecological-content">
+    <div class="ecological-text">
+      <p>
+        Estas son las formas en las que cuidamos de nuestro entorno.
+      </p>
+      <p>
+        Busca estos iconos en nuestros productos para conocer sus
+        propiedades ecológicas.
+      </p>
+
+      <div class="ecological-features">
+        <div class="eco-feature">
+          <i class="fas fa-droplet eco-icon"></i>
+          <span>Bajo nivel de espuma para ahorrar agua</span>
+        </div>
+        <div class="eco-feature">
+          <i class="fas fa-leaf eco-icon"></i>
+          <span>Sin químicos agresivos para cuidar tu piel y los materiales</span>
+        </div>
+        <div class="eco-feature">
+          <i class="fas fa-bolt eco-icon"></i>
+          <span>Alta eficiencia</span>
+        </div>
+        <div class="eco-feature">
+          <i class="fas fa-spray-can eco-icon"></i>
+          <span>Contiene bio alcohol extraído de la cáscara de almendras y avellanas</span>
+        </div>
+        <div class="eco-feature">
+          <i class="fas fa-bug eco-icon"></i>
+          <span>Capas de bacterias naturales seleccionadas</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ecological-icon">
+      <img src="img/eco.gif" alt="Reciclaje">
+    </div>
+  </div>
+
+</section>
+
+<section id="projects">
+
+  <h2 class="section-title">Nuestros Proyectos</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-image">Proyecto 1</div>
+
+      <div class="project-content">
+        <h3>Limpieza de Embarcaciones</h3>
+
+        <p>
+          Servicio completo de limpieza y mantenimiento para flotas pesqueras
+          y embarcaciones comerciales.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">Proyecto 2</div>
+
+      <div class="project-content">
+        <h3>Limpieza de Contenedores</h3>
+
+        <p>
+          Desinfección y limpieza especializada de contenedores marítimos
+          utilizados en operaciones logísticas.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">Proyecto 3</div>
+
+      <div class="project-content">
+        <h3>Limpieza Industrial</h3>
+        <p>
+          Limpieza profunda de instalaciones industriales, muelles,
+          almacenes y zonas de producción.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contáctanos</h2>
+  <div class="contact-content">
+    <div class="contact-form">
+      <form action="https://formspree.io/f/xgvvqwqv" method="POST" class="contact-form-inner">
+        <div class="form-group">
+          <label for="email" class="form-label">Correo:</label>
+          <input id="email" type="email" name="email" class="form-control" placeholder="Ingrese su correo" required>
+        </div>
+        <div class="form-group">
+          <label for="message" class="form-label">Mensaje:</label>
+          <textarea id="message" name="message" class="form-control" rows="4" placeholder="Escribe su mensaje" required></textarea>
+        </div>
+        <button type="submit" class="btn submit-btn">Enviar</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <h3>Información de Contacto</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Perú</p>
+      <p><i class="fas fa-phone"></i> +51 943 414 638</p>
+      <p><i class="fas fa-envelope"></i> Cjt.serviciosmaritimo@gmail.com</p>
+      <p><i class="fas fa-clock"></i> Lunes a Viernes - 9:00 AM a 6:00 PM</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>© 2026 CJT Servicios Marítimos SRL. Todos los derechos reservados.</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Image preview modal -->
+<div id="image-modal" class="modal" aria-hidden="true" role="dialog" aria-label="Vista previa de imagen">
+  <div class="modal-overlay" data-modal-close></div>
+  <div class="modal-content">
+    <button class="modal-close" type="button" aria-label="Cerrar vista previa" data-modal-close>&times;</button>
+    <img id="modal-image" src="" alt="" />
+    <div id="modal-caption" class="modal-caption"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
