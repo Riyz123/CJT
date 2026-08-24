@@ -14,14 +14,18 @@
 
 <header>
   <nav>
-    <div class="logo">CJT Servicios Marítimos SRL</div>
+    <div class="logo">
+      <img src="img/icon.png" alt="CJT Servicios Marítimos SRL logo" class="logo-icon">
+      <span>CJT Servicios Marítimos SRL</span>
+    </div>
 
     <ul class="nav-links">
       <li><a href="#hero">Inicio</a></li>
-      <li><a href="#services">Servicios</a></li>
       <li><a href="#about">Nosotros</a></li>
-      <li><a href="#ecological">Ecológicos</a></li>
+      <li><a href="#services">Servicios</a></li>
       <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#featured-product">Producto destacado</a></li>
+      <li><a href="#ecological">Ecológicos</a></li>
       <li><a href="#contact">Contacto</a></li>
     </ul>
 
@@ -31,12 +35,54 @@
 
 <section id="hero">
   <div class="hero-content">
-    <p class="hero-slogan">
-      Especialistas en limpieza marítima, servicios industriales y mantenimiento
-      de contenedores para operaciones portuarias y logísticas.
-    </p>
+    <div class="hero-brand" aria-hidden="true"></div>
 
-    <a href="#contact" class="btn">Contáctanos</a>
+    <div class="hero-copy">
+      <br>
+      <br>
+      <p class="hero-slogan">
+        Especialistas en limpieza marítima, servicios industriales y mantenimiento
+        de contenedores para operaciones portuarias y logísticas.
+      </p>
+
+      <a href="#contact" class="btn">Contáctanos</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">Sobre Nosotros</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <h3>Nuestra Empresa</h3>
+      <p>
+        CJT Servicios Marítimos SRL se especializa en brindar soluciones integrales de
+        limpieza marítima, industrial y de contenedores, orientadas a mantener entornos
+        seguros, higiénicos y operativos.
+      </p>
+      <p>
+        Nuestro equipo aplica protocolos técnicos, productos certificados y normas de
+        higiene industrial y seguridad marítima, garantizando resultados confiables para
+        empresas del sector logístico, pesquero e industrial.
+      </p>
+
+      <h3>Misión</h3>
+      <p>
+        Brindar servicios de limpieza marítima e industrial con altos estándares de
+        calidad, seguridad y eficiencia, contribuyendo al correcto funcionamiento de las
+        operaciones de nuestros clientes.
+      </p>
+
+      <h3>Visión</h3>
+      <p>
+        Ser una empresa reconocida en el sector marítimo e industrial por nuestra
+        responsabilidad, profesionalismo y compromiso con la excelencia en cada servicio.
+      </p>
+    </div>
+
+    <div class="about-image">
+      <img src="img/about-section.jpg" alt="Sobre nosotros" class="about-image-img previewable">
+    </div>
   </div>
 </section>
 
@@ -45,10 +91,13 @@
   <h2 class="section-title">Servicios</h2>
 
   <div class="services-tabs">
-    <div class="tabs-nav">
-      <button class="tab-btn active" data-tab="ofrecemos">Ofrecemos</button>
-      <button class="tab-btn" data-tab="objetivos">Objetivos</button>
-      <button class="tab-btn" data-tab="procesos">Procesos</button>
+    <div class="tabs-nav" aria-label="Selector de servicios">
+      <button class="tab-current" type="button" aria-expanded="false">Ofrecemos</button>
+      <div class="tabs-dropdown">
+        <button class="tab-btn active" data-tab="ofrecemos">Ofrecemos</button>
+        <button class="tab-btn" data-tab="objetivos">Objetivos</button>
+        <button class="tab-btn" data-tab="procesos">Procesos</button>
+      </div>
     </div>
 
     <div class="tab-panels">
@@ -252,53 +301,124 @@
   </div>
 </section>
 
-<section id="about">
+<section id="projects">
 
-  <h2 class="section-title">Sobre Nosotros</h2>
+  <h2 class="section-title">Nuestros Proyectos</h2>
 
-  <div class="about-content">
+  <div class="projects-grid">
 
-    <div class="about-text">
+    <div class="project-card">
+      <div class="project-image">
+        <img src="img/embarcaciones.jpg" alt="Limpieza de embarcaciones" class="previewable">
+      </div>
 
-      <h3>Nuestra Empresa</h3>
+      <div class="project-content">
+        <h3>Limpieza de Embarcaciones</h3>
 
-      <p>
-        CJT Servicios Marítimos SRL se especializa en brindar soluciones
-        integrales de limpieza marítima, industrial y de contenedores,
-        orientadas a mantener entornos seguros, higiénicos y operativos.
-      </p>
-
-      <p>
-        Nuestro equipo aplica protocolos técnicos, productos certificados y
-        normas de higiene industrial y seguridad marítima, garantizando
-        resultados confiables para empresas del sector logístico, pesquero
-        e industrial.
-      </p>
-
-      <h3>Misión</h3>
-
-      <p>
-        Brindar servicios de limpieza marítima e industrial con altos
-        estándares de calidad, seguridad y eficiencia, contribuyendo al
-        correcto funcionamiento de las operaciones de nuestros clientes.
-      </p>
-
-      <h3>Visión</h3>
-
-      <p>
-        Ser una empresa reconocida en el sector marítimo e industrial por
-        nuestra responsabilidad, profesionalismo y compromiso con la
-        excelencia en cada servicio.
-      </p>
-
+        <p>
+          Servicio completo de limpieza y mantenimiento para flotas pesqueras
+          y embarcaciones de recreo.
+        </p>
+      </div>
     </div>
 
-    <div class="about-image">
-      <img src="img/about-section.jpg" alt="Imagen de la Empresa" class="about-image-img">
+    <div class="project-card">
+      <div class="project-image">
+        <img src="img/contenedores.jpg" alt="Limpieza de contenedores" class="previewable">
+      </div>
+
+      <div class="project-content">
+        <h3>Limpieza de Contenedores</h3>
+
+        <p>
+          Desinfección y limpieza especializada de contenedores marítimos
+          utilizados en operaciones logísticas.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">
+        <img src="img/industrial.jpg" alt="Limpieza industrial" class="previewable">
+      </div>
+
+      <div class="project-content">
+        <h3>Limpieza Industrial</h3>
+        <p>
+          Limpieza profunda de instalaciones industriales, muelles,
+          almacenes y zonas de producción.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">
+        <img src="img/playas.jpg" alt="Limpieza de playas" class="previewable">
+      </div>
+
+      <div class="project-content">
+        <h3>Limpieza de Playas</h3>
+        <p>
+          Limpieza profunda de playas y zonas costeras, contribuyendo al cuidado del medio ambiente y manteniendo espacios limpios, seguros y libres de residuos.
+
+        </p>
+      </div>
     </div>
 
   </div>
 
+</section>
+
+<section id="featured-product">
+  <div class="featured-header">
+    <div class="header-mark">
+      <div class="brand-badge" aria-label="Logo USAFE"></div>
+      <span class="brand-text">SAFE</span>
+    </div>
+
+    <h2 class="product-title">
+      <span class="title-plain">Incorporación de</span>
+      <span class="title-accent">USAFE</span>
+    </h2>
+  </div>
+
+  <div class="featured-product-card">
+    <div class="featured-product-image">
+      <img src="img/blog-1.jpg" alt="Sistema de rescate acuático USAFE" class="previewable">
+    </div>
+
+    <div class="featured-product-content">
+      <p class="featured-product-label">Tecnología de rescate acuático autónoma</p>
+      <h3>Soluciones de seguridad y respuesta rápida para entornos portuarios y marítimos</h3>
+
+      <p>
+        USAFE es un sistema autopropulsado diseñado para realizar rescates acuáticos con rapidez,
+        precisión y seguridad, reforzando la capacidad operativa de puertos, terminales y equipos de emergencia.
+      </p>
+
+      <ul class="product-highlights">
+        <li><span>✓</span> Respuesta inmediata en emergencias marítimas</li>
+        <li><span>✓</span> Control preciso y operación segura en agua</li>
+        <li><span>✓</span> Diseño pensado para ambientes portuarios y pesqueros</li>
+        <li><span>✓</span> Mayor protección y reducción de tiempos críticos</li>
+      </ul>
+
+      <div class="product-stats">
+        <div class="stat-box">
+          <strong>+90%</strong>
+          <span>Eficiencia</span>
+        </div>
+        <div class="stat-box">
+          <strong>24h</strong>
+          <span>Respuesta</span>
+        </div>
+        <div class="stat-box">
+          <strong>100%</strong>
+          <span>Seguridad</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="ecological">
@@ -310,10 +430,7 @@
       <p>
         Estas son las formas en las que cuidamos de nuestro entorno.
       </p>
-      <p>
-        Busca estos iconos en nuestros productos para conocer sus
-        propiedades ecológicas.
-      </p>
+
 
       <div class="ecological-features">
         <div class="eco-feature">
@@ -338,58 +455,10 @@
         </div>
       </div>
     </div>
-    
+
     <div class="ecological-icon">
       <img src="img/eco.gif" alt="Reciclaje">
     </div>
-  </div>
-
-</section>
-
-<section id="projects">
-
-  <h2 class="section-title">Nuestros Proyectos</h2>
-
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-image">Proyecto 1</div>
-
-      <div class="project-content">
-        <h3>Limpieza de Embarcaciones</h3>
-
-        <p>
-          Servicio completo de limpieza y mantenimiento para flotas pesqueras
-          y embarcaciones comerciales.
-        </p>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-image">Proyecto 2</div>
-
-      <div class="project-content">
-        <h3>Limpieza de Contenedores</h3>
-
-        <p>
-          Desinfección y limpieza especializada de contenedores marítimos
-          utilizados en operaciones logísticas.
-        </p>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-image">Proyecto 3</div>
-
-      <div class="project-content">
-        <h3>Limpieza Industrial</h3>
-        <p>
-          Limpieza profunda de instalaciones industriales, muelles,
-          almacenes y zonas de producción.
-        </p>
-      </div>
-    </div>
-
   </div>
 
 </section>

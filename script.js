@@ -59,6 +59,56 @@ document.querySelectorAll('.service-card, .project-card, .about-text, .contact-f
   observer.observe(el);
 });
 
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const full = clean.length === 3
+    ? clean.split('').map(ch => ch + ch).join('')
+    : clean;
+
+  const num = parseInt(full, 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255
+  };
+}
+
+function mixColors(colorA, colorB, amount) {
+  const a = hexToRgb(colorA);
+  const b = hexToRgb(colorB);
+  const mix = (start, end) => Math.round(start + (end - start) * amount);
+
+  const r = mix(a.r, b.r);
+  const g = mix(a.g, b.g);
+  const bValue = mix(a.b, b.b);
+
+  return `rgb(${r}, ${g}, ${bValue})`;
+}
+
+function updateFeaturedProductScroll() {
+  const section = document.getElementById('featured-product');
+  if (!section) return;
+
+  const rect = section.getBoundingClientRect();
+  const viewport = window.innerHeight;
+  const start = viewport * 0.12;
+  const end = viewport * 0.72;
+
+  const fixedReveal = Number(section.dataset.reveal || 0);
+  const nextReveal = Math.min(Math.max((end - rect.top) / (end - start), 0), 1);
+  const reveal = Math.max(fixedReveal, nextReveal);
+
+  section.dataset.reveal = String(reveal >= 0.98 ? 1 : reveal);
+  section.style.setProperty('--reveal', (reveal >= 0.98 ? 1 : reveal).toFixed(3));
+  section.style.setProperty('--tone-1', mixColors('#4b0d19', '#1a1a1a', reveal >= 0.98 ? 1 : reveal));
+  section.style.setProperty('--tone-2', mixColors('#1a1a1a', '#0d0d0d', reveal >= 0.98 ? 1 : reveal));
+  section.style.setProperty('--tone-3', mixColors('#090909', '#050505', reveal >= 0.98 ? 1 : reveal));
+}
+
+window.addEventListener('scroll', updateFeaturedProductScroll, { passive: true });
+window.addEventListener('load', updateFeaturedProductScroll);
+window.addEventListener('resize', updateFeaturedProductScroll);
+
 // Image preview modal (click on service images)
 (function () {
   const modal = document.getElementById('image-modal');
@@ -96,13 +146,33 @@ document.querySelectorAll('.service-card, .project-card, .about-text, .contact-f
       return;
     }
 
+    if (target.matches('.tab-current')) {
+      const tabsNav = target.closest('.tabs-nav');
+      if (!tabsNav) return;
+      tabsNav.classList.toggle('open');
+      target.setAttribute('aria-expanded', String(tabsNav.classList.contains('open')));
+      return;
+    }
+
     if (target.matches('.tab-btn')) {
       const tab = target.getAttribute('data-tab');
       if (!tab) return;
 
+      const tabsNav = target.closest('.tabs-nav');
+      const currentButton = tabsNav?.querySelector('.tab-current');
+
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn === target);
       });
+
+      if (currentButton) {
+        currentButton.textContent = target.textContent.trim();
+        currentButton.setAttribute('aria-expanded', 'false');
+      }
+
+      if (tabsNav) {
+        tabsNav.classList.remove('open');
+      }
 
       document.querySelectorAll('.tab-panel').forEach(panel => {
         panel.classList.toggle('active', panel.getAttribute('data-tab') === tab);
