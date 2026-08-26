@@ -16,16 +16,19 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 function updateActiveLink() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
+  const atPageEnd = window.innerHeight + window.scrollY >= document.body.offsetHeight - 50;
 
-  let current = '';
+  let current = atPageEnd ? 'contact' : '';
 
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    if (pageYOffset >= sectionTop - sectionHeight / 3) {
-      current = section.getAttribute('id');
-    }
-  });
+  if (!atPageEnd) {
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.scrollY >= sectionTop - sectionHeight / 3) {
+        current = section.getAttribute('id');
+      }
+    });
+  }
 
   navLinks.forEach(link => {
     link.classList.remove('active');
@@ -90,6 +93,15 @@ function updateFeaturedProductScroll() {
   if (!section) return;
 
   const rect = section.getBoundingClientRect();
+  const header = document.querySelector('header');
+  const ecologicalSection = document.getElementById('ecological');
+  const ecologicalHasStarted = ecologicalSection && window.scrollY >= ecologicalSection.offsetTop;
+  const productIsVisible = rect.top < window.innerHeight && rect.bottom > 0;
+  if (productIsVisible && !ecologicalHasStarted) {
+    header?.classList.add('product-active');
+  } else {
+    header?.classList.remove('product-active');
+  }
   const viewport = window.innerHeight;
   const start = viewport * 0.12;
   const end = viewport * 0.72;
@@ -108,6 +120,105 @@ function updateFeaturedProductScroll() {
 window.addEventListener('scroll', updateFeaturedProductScroll, { passive: true });
 window.addEventListener('load', updateFeaturedProductScroll);
 window.addEventListener('resize', updateFeaturedProductScroll);
+
+const featuredSlides = [
+  {
+    image: 'img/USAFE.jpg',
+    imageAlt: 'Sistema de rescate acuático USAFE',
+    category: 'COMPROMISO CON LA INNOVACIÓN Y LA SEGURIDAD',
+    title: 'Incorporación de USAFE en Perú',
+    description: 'Primer producto incorporado en Perú. Tecnología de rescate acuático autopropulsada de última generación que refuerza la capacidad de respuesta ante emergencias.',
+    features: ['Sistema Autopropulsado', 'Control a Distancia', 'Asistencia Inmediata', 'Para Condiciones Extremas'],
+    stats: []
+  },
+  {
+    image: 'img/USAFE1.jpg',
+    imageAlt: 'USAFE autopropulsado para rescates acuáticos',
+    category: 'RESPUESTA INMEDIATA',
+    title: '¿Cómo Funciona?',
+    description: 'Un proceso de 5 pasos diseñado para no perder ni un segundo vital.',
+    steps: ['Detección de emergencia', 'Lanzamiento del dispositivo', 'Navegación remota', 'Asistencia a la víctima', 'Traslado seguro'],
+    features: [],
+    stats: []
+  },
+  {
+    image: 'img/USAFE2.jpg',
+    imageAlt: 'USAFE de alto rendimiento',
+    category: 'ALTO RENDIMIENTO',
+    title: 'Preparado para Cada Misión',
+    description: 'Equipado con motores de alto empuje, asas de transporte, reflectivos de alta visibilidad y un control remoto impermeable IP67.',
+    features: ['Velocidad: 15 km/h | Autonomía: 40 min', 'Alcance: 870 m | Altura de lanzamiento: 30m', 'Flotabilidad: Hasta 4 personas', 'Transporte simultáneo: 2 víctimas'],
+    stats: []
+  },
+  {
+    image: 'img/USAFE3.jpg',
+    imageAlt: 'USAFE con reconocimiento internacional',
+    category: 'SEGURIDAD ACUÁTICA',
+    title: 'Tecnología Preparada para Todo',
+    description: 'Un diseño robusto pensado para evitar exponer innecesariamente a los rescatistas durante operaciones críticas.',
+    features: ['Autoenderezable: Funciona sin importar el impacto', 'Listo para operar en segundos', 'Mayor prevención y seguridad', 'Protección total del personal'],
+    stats: []
+  },
+  {
+    image: 'img/USAFE4.jpg',
+    imageAlt: 'USAFE para respuesta inmediata',
+    category: 'RESPALDO INTERNACIONAL',
+    title: 'Response Time Matters',
+    description: 'Invertir en tecnología es invertir en prevención y en las personas. Porque cuando una vida está en riesgo, cada segundo cuenta.',
+    features: ['DAME Design Award', 'CES Innovation Awards 2024', 'Operando en más de 73 países', 'Mayor innovación tecnológica'],
+    stats: []
+  }
+];
+
+(function initFeaturedCarousel() {
+  const track = document.querySelector('.featured-product-track');
+  const dots = document.querySelector('.carousel-dots');
+  const previous = document.querySelector('.carousel-control-prev');
+  const next = document.querySelector('.carousel-control-next');
+  if (!track || !dots || !previous || !next) return;
+
+  let currentSlide = 0;
+
+  track.innerHTML = featuredSlides.map(slide => `
+    <article class="featured-product-card${slide.steps ? ' featured-product-card-steps' : ''}" role="group" aria-roledescription="diapositiva">
+      <div class="featured-product-image">
+        <img src="${slide.image}" alt="${slide.imageAlt}" class="previewable">
+      </div>
+      <div class="featured-product-content">
+        <p class="featured-product-label">${slide.category}</p>
+        <h3>${slide.title}</h3>
+        <p>${slide.description}</p>
+        ${slide.steps ? `<ol class="product-steps">
+          ${slide.steps.map((step, stepIndex) => `<li><span>${stepIndex + 1}</span><strong>${step}</strong></li>`).join('')}
+        </ol>` : `<ul class="product-highlights">
+          ${slide.features.map(feature => `<li><span>✓</span> ${feature}</li>`).join('')}
+        </ul>`}
+        ${slide.stats.length ? `<div class="product-stats">
+          ${slide.stats.map(stat => `<div class="stat-box"><strong>${stat[0]}</strong><span>${stat[1]}</span></div>`).join('')}
+        </div>` : ''}
+      </div>
+    </article>
+  `).join('');
+
+  dots.innerHTML = featuredSlides.map((_, index) => `<button type="button" aria-label="Ir a la presentación ${index + 1}" data-slide="${index}"></button>`).join('');
+
+  function renderSlide(index) {
+    currentSlide = (index + featuredSlides.length) % featuredSlides.length;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.querySelectorAll('button').forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === currentSlide);
+      dot.setAttribute('aria-current', dotIndex === currentSlide ? 'true' : 'false');
+    });
+  }
+
+  previous.addEventListener('click', () => renderSlide(currentSlide - 1));
+  next.addEventListener('click', () => renderSlide(currentSlide + 1));
+  dots.addEventListener('click', event => {
+    const dot = event.target.closest('[data-slide]');
+    if (dot) renderSlide(Number(dot.dataset.slide));
+  });
+  renderSlide(0);
+})();
 
 // Image preview modal (click on service images)
 (function () {
